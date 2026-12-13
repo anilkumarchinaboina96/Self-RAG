@@ -1,0 +1,37 @@
+# Python environments and generated files
+.venv/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+
+# Notebook state
+.ipynb_checkpoints/
+
+# Local data and generated vector indexes
+data/
+*.pdf
+*.faiss
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Tool caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local editor settings
+.vscode/
+
+# Operating-system files
+.DS_Store
+Thumbs.db
