@@ -1,15 +1,15 @@
 # Self-RAG
 
-Self-RAG is a Jupyter notebook demonstration of a self-reflective retrieval-augmented generation workflow. A LangGraph state machine decides whether to retrieve documents, checks retrieved passages for relevance, and verifies generated answers against their source context.
+Self-RAG is a Jupyter notebook demonstration of a self-reflective retrieval-augmented generation workflow. A LangGraph state machine retrieves documents for every question, checks retrieved passages for relevance, and verifies generated answers against their source context. Answers are limited to retrieved document content; when that content does not support an answer, the notebook abstains.
 
 ## How it works
 
 1. Load PDF documents with `PyPDFLoader`.
 2. Split the documents into chunks of 600 characters with 150 characters of overlap.
 3. Generate local embeddings with `sentence-transformers/all-MiniLM-L6-v2` and index them in FAISS. Retrieval returns the top four chunks.
-4. Use the Qwen chat model to decide whether the question needs retrieval. General questions go directly to generation; questions requiring document-specific facts are sent to retrieval.
+4. Retrieve documents for every question. There is no general-knowledge answer path.
 5. Ask the chat model to judge whether each retrieved document is relevant to the question.
-6. Generate an answer from relevant context, then check whether its claims are supported. Unsupported answers can be revised, up to 10 attempts.
+6. Generate an answer only from relevant context, then check whether its claims are supported. Unsupported answers can be revised up to 10 times; if support is still insufficient, the notebook abstains.
 7. Check whether the answer is useful. If not, rewrite the retrieval query and search again, up to three rewrites.
 
 ## Models and services
@@ -50,7 +50,7 @@ The notebook loads `.env` and prompts for a token if this variable is not set. D
 3. In the document-loading cell, replace the example PDF paths with paths to your own files. The current paths point to a local `Documents\s3workspace` directory and those PDFs are not included in the repository.
 4. Run the notebook cells from top to bottom.
 
-The final cell runs the graph once and prints the retrieval decision, retrieved sources, support evidence, usefulness assessment, and final answer. Model calls require access to the configured Hugging Face Inference Provider.
+The final cell runs the graph once and prints retrieved sources, support evidence, usefulness assessment, and final answer. Model calls require access to the configured Hugging Face Inference Provider. Its text-generation endpoint uses greedy decoding (`do_sample=False`); hosted inference may still vary across provider implementations or model updates.
 
 ## Dependencies
 
